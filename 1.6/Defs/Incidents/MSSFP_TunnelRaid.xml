@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+    <!--
+        Tunnel raid (issue #116). Raiders dig up out of the ground near the colony.
+
+        This raid is OFF for every faction by default: the strategy's own selection
+        weight is 0. Switch it on per faction with selectionWeightCurvesPerFaction.
+        See Patches/MSSFP_TunnelRaid.xml for examples.
+    -->
+    <PawnsArrivalModeDef>
+        <defName>MSSFP_TunnelEmerge</defName>
+        <workerClass>MSSFP.Incidents.PawnsArrivalModeWorker_TunnelEmerge</workerClass>
+        <layerWhitelist>
+            <li>Surface</li>
+        </layerWhitelist>
+        <selectionWeightCurve>
+            <points>
+                <li>(0, 1)</li> <!-- Constant 1: the only mode in MSSFP_TunnelAttack -->
+            </points>
+        </selectionWeightCurve>
+        <pointsFactorCurve>
+            <points>
+                <li>0, 0.75</li> <!-- Skips walls and killboxes, so send fewer raiders -->
+            </points>
+        </pointsFactorCurve>
+        <textEnemy>A group of {0} from {1} are tunnelling up from beneath you!</textEnemy>
+        <textFriendly>A group of friendly {0} from {1} are tunnelling up from beneath you!</textFriendly>
+        <textWillArrive>{0_pawnsPluralDef} will tunnel up from underground.</textWillArrive>
+    </PawnsArrivalModeDef>
+
+    <RaidStrategyDef>
+        <defName>MSSFP_TunnelAttack</defName>
+        <workerClass>RaidStrategyWorker_ImmediateAttack</workerClass>
+        <selectionWeightPerPointsCurve>
+            <points>
+                <li>(0, 0)</li> <!-- Off by default. Enable per faction below. -->
+            </points>
+        </selectionWeightPerPointsCurve>
+        <selectionWeightCurvesPerFaction />
+        <pointsFactorCurve>
+            <points>
+                <li>0, 1</li>
+            </points>
+        </pointsFactorCurve>
+        <arriveModes>
+            <li>MSSFP_TunnelEmerge</li>
+        </arriveModes>
+        <letterLabelEnemy>Tunnel raid</letterLabelEnemy>
+        <arrivalTextEnemy>You can hear digging under your feet. They will break through in a few seconds and attack immediately.</arrivalTextEnemy>
+        <letterLabelFriendly>Friendlies</letterLabelFriendly>
+        <arrivalTextFriendly>They are tunnelling in to help you immediately.</arrivalTextFriendly>
+    </RaidStrategyDef>
+</Defs>

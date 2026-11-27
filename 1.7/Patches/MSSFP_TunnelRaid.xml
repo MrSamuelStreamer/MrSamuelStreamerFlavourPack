@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+    <!--
+        Tunnel raid (MSSFP_TunnelAttack) is OFF for every faction by default.
+
+        To switch it on for a faction, add an <li> to the strategy's
+        selectionWeightCurvesPerFaction. The curve maps raid points to selection
+        weight, and competes with the other raid strategies (ImmediateAttack is
+        a constant 1). Uncomment and edit one of the examples below.
+
+        Use PatchOperationFindMod for a modded faction. A faction name that does
+        not exist gives a cross-reference error on load.
+    -->
+
+    <!-- Example 1: a vanilla faction (pirates), rare at low points, more common later.
+    <Operation Class="PatchOperationAdd">
+        <xpath>Defs/RaidStrategyDef[defName="MSSFP_TunnelAttack"]/selectionWeightCurvesPerFaction</xpath>
+        <value>
+            <li>
+                <faction>Pirate</faction>
+                <selectionWeightPerPointsCurve>
+                    <points>
+                        <li>(300, 0)</li>
+                        <li>(1000, 0.2)</li>
+                    </points>
+                </selectionWeightPerPointsCurve>
+            </li>
+        </value>
+    </Operation>
+    -->
+
+    <!-- Example 2: a modded faction (dwarves, goblins, bug people...).
+         Replace the mod name and FactionDef defName with the real ones.
+    <Operation Class="PatchOperationFindMod">
+        <mods>
+            <li>Name Of The Dwarf Mod</li>
+        </mods>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/RaidStrategyDef[defName="MSSFP_TunnelAttack"]/selectionWeightCurvesPerFaction</xpath>
+            <value>
+                <li>
+                    <faction>DwarfFactionDefName</faction>
+                    <selectionWeightPerPointsCurve>
+                        <points>
+                            <li>(0, 0.5)</li>
+                        </points>
+                    </selectionWeightPerPointsCurve>
+                </li>
+            </value>
+        </match>
+    </Operation>
+    -->
+
+    <!-- Example 3: extreme. The faction can ONLY tunnel in, because every other
+         arrival mode is left off its whitelist. Give the strategy a weight too
+         (see example 1 or 2), or the faction cannot raid at all.
+         If the faction already has a whitelist, the tunnel mode is added to it instead.
+    -->
+    <!--
+    <Operation Class="PatchOperationConditional">
+        <xpath>Defs/FactionDef[defName="GoblinFactionDefName"]/arrivalModeWhitelist</xpath>
+        <match Class="PatchOperationAdd">
+            <xpath>Defs/FactionDef[defName="GoblinFactionDefName"]/arrivalModeWhitelist</xpath>
+            <value><li>MSSFP_TunnelEmerge</li></value>
+        </match>
+        <nomatch Class="PatchOperationAdd">
+            <xpath>Defs/FactionDef[defName="GoblinFactionDefName"]</xpath>
+            <value>
+                <arrivalModeWhitelist>
+                    <li>MSSFP_TunnelEmerge</li>
+                </arrivalModeWhitelist>
+            </value>
+        </nomatch>
+    </Operation>
+    -->
+</Patch>
