@@ -19,6 +19,8 @@ public class PawnsArrivalModeWorker_TunnelEmerge : PawnsArrivalModeWorker
 
     private const int MaxCenterTries = 30;
 
+    private const int NoHomeAreaRadius = 20;
+
     private static readonly IntRange EmergeDelayTicks = new(600, 1200);
 
     public override bool CanUseWith(IncidentParms parms) =>
@@ -59,7 +61,7 @@ public class PawnsArrivalModeWorker_TunnelEmerge : PawnsArrivalModeWorker
             IntVec3 candidate;
             if (homeCells.Any())
                 candidate = homeCells.RandomElement();
-            else if (!CellFinder.TryFindRandomCell(map, c => IsValidCenter(c, map), out candidate))
+            else if (!TryFindCellNearColonist(map, out candidate))
                 return false;
 
             if (SpawnCellsAround(candidate, map).Count >= MinSpawnCells)
@@ -70,6 +72,22 @@ public class PawnsArrivalModeWorker_TunnelEmerge : PawnsArrivalModeWorker
         }
 
         return false;
+    }
+
+    // No Home area yet: dig up near a colonist instead of a random map cell.
+    private static bool TryFindCellNearColonist(Map map, out IntVec3 cell)
+    {
+        cell = IntVec3.Invalid;
+        if (!map.mapPawns.FreeColonistsSpawned.TryRandomElement(out Pawn colonist))
+            return CellFinder.TryFindRandomCell(map, c => IsValidCenter(c, map), out cell);
+
+        return CellFinder.TryFindRandomCellNear(
+            colonist.Position,
+            map,
+            NoHomeAreaRadius,
+            c => IsValidCenter(c, map),
+            out cell
+        );
     }
 
     private static bool IsValidCenter(IntVec3 cell, Map map) =>
