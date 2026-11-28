@@ -2,6 +2,8 @@
 <Defs>
     <!--
         Tunnel raid (issue #116). Raiders dig up out of the ground near the colony.
+        They only dig up under overhead mountain (thick rock roof). A colony with no
+        such cells never gets this raid; the storyteller picks another strategy.
 
         This raid is OFF for every faction by default: the strategy's own selection
         weight is 0. Switch it on per faction with selectionWeightCurvesPerFaction.

@@ -9,7 +9,9 @@ namespace MSSFP.Incidents;
 /// Raiders dig up out of the ground near the colony, like an infestation.
 /// Each pawn waits in a vanilla PawnGroundSpawner, which gives the player a
 /// warning delay before they emerge. Spawn cells never hold a building, so
-/// walls and furniture are not destroyed.
+/// walls and furniture are not destroyed. Raiders only dig up under overhead
+/// mountain (thick rock roof); with no such cell the mode cannot be used, so
+/// the storyteller picks another raid strategy.
 /// </summary>
 public class PawnsArrivalModeWorker_TunnelEmerge : PawnsArrivalModeWorker
 {
@@ -24,7 +26,7 @@ public class PawnsArrivalModeWorker_TunnelEmerge : PawnsArrivalModeWorker
     private static readonly IntRange EmergeDelayTicks = new(600, 1200);
 
     public override bool CanUseWith(IncidentParms parms) =>
-        base.CanUseWith(parms) && parms.target is Map;
+        base.CanUseWith(parms) && parms.target is Map map && TryFindSpawnCenter(map, out _);
 
     public override void Arrive(List<Pawn> pawns, IncidentParms parms)
     {
@@ -52,6 +54,16 @@ public class PawnsArrivalModeWorker_TunnelEmerge : PawnsArrivalModeWorker
         if (parms.spawnCenter.IsValid && IsValidSpawnCell(parms.spawnCenter, map))
             return true;
 
+        if (!TryFindSpawnCenter(map, out IntVec3 center))
+            return false;
+
+        parms.spawnCenter = center;
+        return true;
+    }
+
+    private static bool TryFindSpawnCenter(Map map, out IntVec3 center)
+    {
+        center = IntVec3.Invalid;
         List<IntVec3> homeCells = map
             .areaManager.Home.ActiveCells.Where(c => IsValidCenter(c, map))
             .ToList();
@@ -66,7 +78,7 @@ public class PawnsArrivalModeWorker_TunnelEmerge : PawnsArrivalModeWorker
 
             if (SpawnCellsAround(candidate, map).Count >= MinSpawnCells)
             {
-                parms.spawnCenter = candidate;
+                center = candidate;
                 return true;
             }
         }
@@ -98,7 +110,11 @@ public class PawnsArrivalModeWorker_TunnelEmerge : PawnsArrivalModeWorker
         && cell.Standable(map)
         && !cell.Fogged(map)
         && cell.GetFirstBuilding(map) == null
-        && !cell.GetTerrain(map).IsWater;
+        && !cell.GetTerrain(map).IsWater
+        && IsUnderMountain(cell, map);
+
+    private static bool IsUnderMountain(IntVec3 cell, Map map) =>
+        cell.GetRoof(map) is { isThickRoof: true };
 
     private static List<IntVec3> SpawnCellsAround(IntVec3 center, Map map)
     {
