@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Patch>
     <!-- Removing specific names (Christ, Allah, etc) and keeping things more generic -->
-    <!-- This whole thing is because an ideology randomly generated to discuss a gods followers getting high and "killing Allah" - I didn't want the angry comments that might cause.-->
+    <!-- This whole thing is because an ideology randomly generated to discuss a gods followers getting high and "killing Allah", seemed a bit off.-->
     <!-- Also felt weird that religions would use the same name and styles and religion iconography another 2500 years later -->
+    <!-- Empire centric naming scheme, Empire is Greko-Roman, ancient Greek terms used where possible, generic if otherwise (Christianity/Islam are post-Ancient Greece) -->
     <!-- Shintaoism -->
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/MemeDef[defName="VME_Structure_Shintaoism"]/label</xpath>
@@ -11,9 +12,9 @@
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
-        <xpath>Defs/MemeDef[defName="VME_Structure_Shintaoism"]/description</xpath>
+        <xpath>Defs/MemeDef[defName="VME_Structure_Shintaoism"]/description</xpath> <!-- VE combined Chinese Daoism and Japanese Shinto, a lot of people were quite upset, so keep this VAGUE -->
         <value>
-            <description>This is a variant of the abstract theist structure. This ideoligion is a descendant of an ancient earth religions. It may have very different precepts than those of thousands of years ago, but its symbols are similar.</description>
+            <description>This ideoligion is a reconstructed amalgamation of ancient belief systems from East Asia, on Earth, unspecific to a single culture or group. It may have very different precepts than those of thousands of years ago, but its symbols are similar.</description>
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">

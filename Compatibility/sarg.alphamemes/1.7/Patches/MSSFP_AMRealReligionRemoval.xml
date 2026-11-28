@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Patch>
     <!-- Removing specific names (Christ, Allah, etc) and keeping things more generic -->
-    <!-- This whole thing is because an ideology randomly generated to discuss a gods followers getting high and "killing Allah" - I didn't want the angry comments that might cause.-->
+    <!-- This whole thing is because an ideology randomly generated to discuss a gods followers getting high and "killing Allah", seemed a bit off.-->
     <!-- Also felt weird that religions would use the same name and styles and religion iconography another 2500 years later -->
+    <!-- Empire centric naming scheme, Empire is Greko-Roman, ancient Greek terms used where possible, generic if otherwise (Christianity/Islam are post-Ancient Greece) -->
     <!-- Jewish -->
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/MemeDef[defName="AM_Structure_Jewish"]/label</xpath>
@@ -13,7 +14,7 @@
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/MemeDef[defName="AM_Structure_Jewish"]/description</xpath>
         <value>
-            <description>This is a variant of the abstract theist structure. This ideoligion is a descendant of an ancient earth religions. It may have very different precepts than those of thousands of years ago, but its symbols are similar.</description>
+            <description>This ideoligion is a descendant of an ancient belief system from the Middle East region of Earth, defining itself around the first millennium BCE. It may have very different precepts than those of thousands of years ago, but its symbols are similar.</description>
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
@@ -41,7 +42,7 @@
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/MemeDef[defName="AM_Structure_Jainism"]/description</xpath>
         <value>
-            <description>This is a variant of the abstract theist structure. This ideoligion is a descendant of an ancient earth religions. It may have very different precepts than those of thousands of years ago, but its symbols are similar.</description>
+            <description>This ideoligion is a descendant of an ancient belief system from the northern part of the Indian subcontinent of Earth. It may have very different precepts than those of thousands of years ago, but its symbols are similar.</description>
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
@@ -63,13 +64,13 @@
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/MemeDef[defName="AM_Structure_Sikhism"]/label</xpath>
         <value>
-            <label>Math?t?s Origin</label> <!-- Empire is vaguely Greek. "Sikh" comes from the sanskrit word meaning disciple/learner, Math?t?s has the same meaning -->
+            <label>Mathētḗs Origin</label> <!-- Empire is vaguely Greek. "Sikh" comes from the sanskrit word meaning disciple/learner, Mathētḗs has the same meaning -->
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/MemeDef[defName="AM_Structure_Sikhism"]/description</xpath>
         <value>
-            <description>This is a variant of the abstract theist structure. This ideoligion is a descendant of an ancient earth religions. It may have very different precepts than those of thousands of years ago, but its symbols are similar.</description>
+            <description>This ideoligion is a descendant of an ancient belief system from the north-west part of the Indian subcontinent of Earth. This ideoligion is a descendant of an ancient earth religions. It may have very different precepts than those of thousands of years ago, but its symbols are similar.</description>
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
