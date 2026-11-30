@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<ThingDef ParentName="HatMakeableBase">
+		<defName>MSS_EyePatch</defName>
+		<label>Poorly-Fitting Eye Patch</label>
+		<description>A simple eye patch, no decor, no nonsense - it just covers a hole in your head.</description>
+		<graphicData>
+			<texPath>Things/Pawn/Apparel/MSS_EyePatch/MSS_EyePatch</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<techLevel>Neolithic</techLevel>			
+		<costStuffCount>20</costStuffCount>
+		<stuffCategories>
+			<li>Fabric</li>
+		</stuffCategories>
+		<tradeability>Sellable</tradeability>		
+		<statBases>
+			<WorkToMake>2000</WorkToMake>
+			<Mass>0.05</Mass>
+			<EquipDelay>0.3</EquipDelay>
+		</statBases>
+		<generateCommonality>0.0</generateCommonality>
+		<apparel>
+		      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+		      <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+			<bodyPartGroups>
+				<li>Eyes</li>
+			</bodyPartGroups>
+			<wornGraphicPath>Things/Pawn/Apparel/MSS_EyePatch/MSS_EyePatch</wornGraphicPath>
+			<layers>
+				<li>Utility</li>
+			</layers>
+			<tags>
+			    <li>Neolithic</li>
+			</tags>
+			<defaultOutfitTags>
+				<li>Worker</li>
+			</defaultOutfitTags>
+		</apparel>
+		<recipeMaker>
+			<recipeUsers>
+				<li>ElectricTailoringBench</li>
+				<li>HandTailoringBench</li>
+				<li>CraftingSpot</li>
+			</recipeUsers>
+		</recipeMaker>
+		<tradeTags>
+		      <li>BasicClothing</li>
+		</tradeTags>
+	</ThingDef>
+</Defs>
