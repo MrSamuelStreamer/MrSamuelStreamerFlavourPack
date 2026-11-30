@@ -93,6 +93,11 @@ namespace MSSFP.PawnPortability.Defs
     {
         public ThoughtDef def;
         public int stage;
+        public int age;
+        public float moodPowerFactor = 1f;
+        /// <summary>ThingID of the other pawn, for social memories. Restored only if that pawn exists.</summary>
+        public string otherPawnId;
+        public float opinionOffset;
     }
 
     public class PawnStyleData

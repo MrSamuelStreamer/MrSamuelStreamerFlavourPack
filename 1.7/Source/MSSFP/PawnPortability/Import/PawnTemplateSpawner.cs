@@ -98,6 +98,7 @@ namespace MSSFP.PawnPortability.Import
                 OverlayApparel(pawn, def, logging);
                 OverlayAbilities(pawn, def, logging);
                 OverlayStyle(pawn, def, logging);
+                OverlayMemories(pawn, def, logging);
 
                 // Step 4: Post-overlay recache
                 pawn.Notify_DisabledWorkTypesChanged();
@@ -176,6 +177,7 @@ namespace MSSFP.PawnPortability.Import
                 OverlayApparel(pawn, def, logging);
                 OverlayAbilities(pawn, def, logging);
                 OverlayStyle(pawn, def, logging);
+                OverlayMemories(pawn, def, logging);
 
                 pawn.Notify_DisabledWorkTypesChanged();
                 pawn.skills?.Notify_SkillDisablesChanged();
@@ -414,6 +416,12 @@ namespace MSSFP.PawnPortability.Import
                     Hediff hediff = HediffMaker.MakeHediff(entry.def, pawn, bodyPart);
                     if (entry.severity >= 0)
                         hediff.Severity = entry.severity;
+                    // Levelled hediffs (psylink) keep their level in a field and overwrite
+                    // severity from it every tick, so set the level before adding.
+                    if (hediff is Hediff_Level leveled && entry.severity >= 1f)
+                        leveled.level = (int)Math.Round(entry.severity);
+                    if (hediff is Hediff_Psylink psylink)
+                        psylink.suppressPostAddLetter = true;
 
                     pawn.health.AddHediff(hediff, bodyPart);
                     if (logging)
@@ -469,6 +477,59 @@ namespace MSSFP.PawnPortability.Import
                 if (logging)
                     ModLog.Log($"[PawnPortability] Added ability: {abilityDef.defName}");
             }
+
+            // A snapshot's psycasts are exact: drop the random one a psylink grants on add,
+            // and any the pawn had that the snapshot does not.
+            if (def.mode != PawnTemplateMode.Snapshot) return;
+            HashSet<AbilityDef> wanted = new HashSet<AbilityDef>(def.abilities.Where(a => a != null));
+            foreach (Ability extra in pawn.abilities.abilities.Where(a => a.def.IsPsycast && !wanted.Contains(a.def)).ToList())
+            {
+                pawn.abilities.RemoveAbility(extra.def);
+                if (logging)
+                    ModLog.Log($"[PawnPortability] Removed psycast not in snapshot: {extra.def.defName}");
+            }
+        }
+
+        // l. Memories (Snapshot) — clear, then restore each stored memory as it was. Added
+        // straight to the list: TryGainMemory would merge stacks and fire follow-on thoughts.
+        private static void OverlayMemories(Pawn pawn, PawnTemplateDef def, bool logging)
+        {
+            if (def.mode != PawnTemplateMode.Snapshot || def.permanentMemories == null) return;
+            MemoryThoughtHandler handler = pawn.needs?.mood?.thoughts?.memories;
+            if (handler == null) return;
+
+            handler.Memories.Clear();
+            Dictionary<string, Pawn> pawnsById = null;
+            foreach (PawnMemoryEntry entry in def.permanentMemories)
+            {
+                if (entry.def == null) continue;
+
+                Pawn other = null;
+                if (!entry.otherPawnId.NullOrEmpty())
+                {
+                    pawnsById ??= PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead
+                        .GroupBy(p => p.ThingID)
+                        .ToDictionary(g => g.Key, g => g.First());
+                    if (!pawnsById.TryGetValue(entry.otherPawnId, out other))
+                    {
+                        if (logging)
+                            ModLog.Log($"[PawnPortability] Skipped memory {entry.def.defName}: pawn {entry.otherPawnId} not found");
+                        continue;
+                    }
+                }
+
+                Thought_Memory memory = ThoughtMaker.MakeThought(entry.def, entry.stage);
+                memory.pawn = pawn;
+                memory.otherPawn = other;
+                memory.age = entry.age;
+                memory.moodPowerFactor = entry.moodPowerFactor;
+                if (memory is Thought_MemorySocial social)
+                    social.opinionOffset = entry.opinionOffset;
+                handler.Memories.Add(memory);
+            }
+
+            if (logging)
+                ModLog.Log($"[PawnPortability] Restored {handler.Memories.Count} memories for {pawn.LabelShort}");
         }
 
         // k. Style

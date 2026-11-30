@@ -87,6 +87,9 @@ namespace MSSFP.PawnPortability.Xml
         // Snapshot-only (Phase 2)
         public const string PermanentMemories = "permanentMemories";
         public const string Stage = "stage";
+        public const string MoodPowerFactor = "moodPowerFactor";
+        public const string OtherPawnId = "otherPawnId";
+        public const string OpinionOffset = "opinionOffset";
         public const string Ideology = "ideology";
         public const string Certainty = "certainty";
         public const string IdeoName = "ideoName";

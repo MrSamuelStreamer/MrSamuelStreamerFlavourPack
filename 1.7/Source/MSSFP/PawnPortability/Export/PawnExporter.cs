@@ -273,6 +273,10 @@ namespace MSSFP.PawnPortability.Export
                 // Style
                 ExportStyle(doc, root, pawn, collectedPackageIds);
 
+                // Memories (Snapshot only: a template is an identity, not a moment)
+                if (mode == PawnTemplateMode.Snapshot)
+                    ExportMemories(doc, root, pawn, collectedPackageIds);
+
                 // requiredMods (informational, based on collected packageIds)
                 ExportRequiredMods(doc, root, collectedPackageIds);
 
@@ -517,6 +521,33 @@ namespace MSSFP.PawnPortability.Export
             foreach (Ability ability in pawn.abilities.abilities)
                 AppendDefLi(doc, abilitiesEl, ability.def, packageIds);
             root.AppendChild(abilitiesEl);
+        }
+
+        private static void ExportMemories(XmlDocument doc, XmlElement root, Pawn pawn,
+            HashSet<string> packageIds)
+        {
+            List<Thought_Memory> memories = pawn.needs?.mood?.thoughts?.memories?.Memories;
+            if (memories == null || memories.Count == 0) return;
+
+            XmlElement listEl = doc.CreateElement(PawnTemplateXmlTags.PermanentMemories);
+            foreach (Thought_Memory memory in memories)
+            {
+                XmlElement li = doc.CreateElement(PawnTemplateXmlTags.Li);
+                SetMayRequireOnLi(li, memory.def, packageIds);
+                AppendElement(doc, li, PawnTemplateXmlTags.Def, memory.def.defName);
+                AppendElement(doc, li, PawnTemplateXmlTags.Stage, memory.CurStageIndex.ToString());
+                AppendElement(doc, li, PawnTemplateXmlTags.Age, memory.age.ToString());
+                if (Math.Abs(memory.moodPowerFactor - 1f) > 0.001f)
+                    AppendElement(doc, li, PawnTemplateXmlTags.MoodPowerFactor,
+                        memory.moodPowerFactor.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+                if (memory.otherPawn != null)
+                    AppendElement(doc, li, PawnTemplateXmlTags.OtherPawnId, memory.otherPawn.ThingID);
+                if (memory is Thought_MemorySocial social && social.opinionOffset != 0f)
+                    AppendElement(doc, li, PawnTemplateXmlTags.OpinionOffset,
+                        social.opinionOffset.ToString("F3", System.Globalization.CultureInfo.InvariantCulture));
+                listEl.AppendChild(li);
+            }
+            root.AppendChild(listEl);
         }
 
         private static void ExportStyle(XmlDocument doc, XmlElement root, Pawn pawn,
