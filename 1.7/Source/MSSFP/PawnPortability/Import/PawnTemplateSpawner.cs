@@ -142,7 +142,92 @@ namespace MSSFP.PawnPortability.Import
             }
         }
 
+        /// <summary>
+        /// Overlay a template onto a pawn that already exists, in place. Used to carry a
+        /// pawn's later state back into an earlier save of the same game. Keeps the pawn's
+        /// identity and everything that points at it: ThingID, name, faction, relations,
+        /// ideoligion, bed and throne ownership. Does not add the template-origin marker.
+        /// </summary>
+        public static bool ApplyTo(Pawn pawn, PawnTemplateDef def)
+        {
+            if (pawn == null || def == null)
+            {
+                ModLog.Error("[PawnPortability] Cannot apply template: pawn or def is null");
+                return false;
+            }
+
+            try
+            {
+                bool logging = PawnPortabilitySettings.LoggingEnabled;
+                if (logging)
+                    ModLog.Log($"[PawnPortability] Applying {def.defName} onto existing pawn {pawn.LabelShort}");
+
+                OverlayAge(pawn, def, logging);
+                OverlayBackstories(pawn, def, logging);
+                // Genes before traits: gene-forced traits return with their genes, and
+                // removing one of those traits would also remove its gene.
+                OverlayGenes(pawn, def, logging);
+                ReplaceNonGeneTraits(pawn, def, logging);
+                OverlayAppearance(pawn, def, logging);
+                EnsureBodyType(pawn);
+                OverlaySkills(pawn, def, logging);
+                OverlayHediffs(pawn, def, logging);
+                OverlayEquipment(pawn, def, logging);
+                OverlayApparel(pawn, def, logging);
+                OverlayAbilities(pawn, def, logging);
+                OverlayStyle(pawn, def, logging);
+
+                pawn.Notify_DisabledWorkTypesChanged();
+                pawn.skills?.Notify_SkillDisablesChanged();
+                pawn.Drawer?.renderer?.SetAllGraphicsDirty();
+
+                if (logging)
+                    ModLog.Log($"[PawnPortability] Applied {def.defName} onto {pawn.LabelShort}");
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ModLog.Error($"[PawnPortability] Failed to apply template {def.defName} onto {pawn.LabelShort}", ex);
+                return false;
+            }
+        }
+
         // ── Overlay Steps ──────────────────────────────────────────────────
+
+        // Age, for an existing pawn. The exporter omits chronological age when it
+        // equals biological age, so a missing value means "same as biological".
+        private static void OverlayAge(Pawn pawn, PawnTemplateDef def, bool logging)
+        {
+            if (def.age == null || pawn.ageTracker == null || def.age.biologicalAgeTicks <= 0) return;
+
+            pawn.ageTracker.AgeBiologicalTicks = def.age.biologicalAgeTicks;
+            pawn.ageTracker.AgeChronologicalTicks = def.age.chronologicalAgeTicks > 0
+                ? def.age.chronologicalAgeTicks
+                : def.age.biologicalAgeTicks;
+
+            if (logging)
+                ModLog.Log($"[PawnPortability] Set age: {pawn.ageTracker.AgeBiologicalYears} biological");
+        }
+
+        // Traits, for an existing pawn. RemoveTrait (not a raw list Clear) so trait-granted
+        // abilities are removed. Gene-sourced traits are left to OverlayGenes, and a
+        // template trait the pawn already has (from a gene) is not added twice.
+        private static void ReplaceNonGeneTraits(Pawn pawn, PawnTemplateDef def, bool logging)
+        {
+            if (def.story?.traits == null || pawn.story?.traits == null) return;
+
+            foreach (Trait trait in pawn.story.traits.allTraits.Where(t => t.sourceGene == null).ToList())
+                pawn.story.traits.RemoveTrait(trait);
+
+            foreach (PawnTraitEntry entry in def.story.traits)
+            {
+                if (entry.def == null || pawn.story.traits.HasTrait(entry.def, entry.degree)) continue;
+                pawn.story.traits.GainTrait(new Trait(entry.def, entry.degree));
+                if (logging)
+                    ModLog.Log($"[PawnPortability] Added trait: {entry.def.defName} (degree {entry.degree})");
+            }
+        }
 
         // a. Name
         private static void OverlayName(Pawn pawn, PawnTemplateDef def, bool logging)

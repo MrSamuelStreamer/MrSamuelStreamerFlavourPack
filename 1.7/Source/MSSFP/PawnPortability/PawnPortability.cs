@@ -72,6 +72,13 @@ namespace MSSFP.PawnPortability
             return Create(def, faction, kindOverride);
         }
 
+        /// <summary>
+        /// Overlay a template onto an existing pawn in place, keeping its identity,
+        /// relations and ownership. Returns false if anything failed (logged).
+        /// </summary>
+        public static bool ApplyTo(Pawn pawn, PawnTemplateDef def) =>
+            PawnTemplateSpawner.ApplyTo(pawn, def);
+
         // ── Runtime Import (Phase 2) ──────────────────────────
 
         public static PawnTemplateDef LoadFromFile(string filePath) =>
