@@ -87,6 +87,12 @@ namespace MSSFP.PawnPortability.Defs
         public int hitPoints = -1;
         public ColorDef color;
         public int stackCount = 1;
+
+        // Ideology appearance. Absent in older files, and null when the style's mod is gone.
+        public ThingStyleDef styleDef;
+        public int stylePreceptId = -1;
+        public string stylePreceptLabel;
+        public Color? drawColor;
     }
 
     public class PawnMemoryEntry

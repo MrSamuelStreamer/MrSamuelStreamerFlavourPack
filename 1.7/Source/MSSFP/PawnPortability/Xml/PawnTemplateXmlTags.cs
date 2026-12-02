@@ -74,6 +74,10 @@ namespace MSSFP.PawnPortability.Xml
         public const string HitPoints = "hitPoints";
         public const string Color = "color";
         public const string StackCount = "stackCount";
+        public const string StyleDef = "styleDef";
+        public const string StylePreceptId = "stylePreceptId";
+        public const string StylePreceptLabel = "stylePreceptLabel";
+        public const string DrawColor = "drawColor";
 
         // Abilities
         public const string Abilities = "abilities";

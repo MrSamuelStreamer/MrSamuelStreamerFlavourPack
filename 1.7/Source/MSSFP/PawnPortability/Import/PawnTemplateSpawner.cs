@@ -598,6 +598,8 @@ namespace MSSFP.PawnPortability.Import
                 if (entry.stackCount > 1)
                     thing.stackCount = entry.stackCount;
 
+                ApplyAppearance(thing, entry);
+
                 if (logging)
                     ModLog.Log(
                         $"[PawnPortability] Created thing: {entry.def.defName}" +
@@ -611,6 +613,37 @@ namespace MSSFP.PawnPortability.Import
                 ModLog.Warn($"[PawnPortability] Failed to create thing {entry.def.defName}: {ex.Message}");
                 return null;
             }
+        }
+
+        /// <summary>
+        /// Restores the Ideology style and dye colour. Setting the precept can pick its own
+        /// style, so the stored style is set after it. Older files have none of these fields.
+        /// </summary>
+        private static void ApplyAppearance(Thing thing, PawnItemEntry entry)
+        {
+            if (thing.TryGetComp<CompStyleable>() != null)
+            {
+                Precept_ThingStyle precept = FindStylePrecept(entry.stylePreceptId, entry.stylePreceptLabel);
+                if (precept != null)
+                    thing.StyleSourcePrecept = precept;
+                if (entry.styleDef != null)
+                    thing.StyleDef = entry.styleDef;
+            }
+
+            if (entry.drawColor.HasValue && thing.TryGetComp<CompColorable>() != null)
+                thing.SetColor(entry.drawColor.Value);
+        }
+
+        /// <summary>Null when the precept is not in this game: the style alone still applies.</summary>
+        private static Precept_ThingStyle FindStylePrecept(int id, string label)
+        {
+            if (id < 0 || label.NullOrEmpty() || Find.IdeoManager == null) return null;
+
+            foreach (Ideo ideo in Find.IdeoManager.IdeosListForReading)
+            foreach (Precept precept in ideo.PreceptsListForReading)
+                if (precept.Id == id && precept is Precept_ThingStyle style && style.Label == label)
+                    return style;
+            return null;
         }
     }
 }

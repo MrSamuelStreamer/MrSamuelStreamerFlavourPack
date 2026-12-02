@@ -507,9 +507,40 @@ namespace MSSFP.PawnPortability.Export
                 AppendElement(doc, li, PawnTemplateXmlTags.HitPoints,
                     thing.HitPoints.ToString());
 
+                ExportItemAppearance(doc, li, thing, packageIds);
+
                 listEl.AppendChild(li);
             }
             root.AppendChild(listEl);
+        }
+
+        /// <summary>
+        /// Ideology style, its source precept and dye colour. Without these, styled gear
+        /// comes back with the plain vanilla look. All three are left out when unset.
+        /// </summary>
+        private static void ExportItemAppearance(XmlDocument doc, XmlElement li, Thing thing,
+            HashSet<string> packageIds)
+        {
+            if (thing.StyleDef != null)
+                AppendDefElement(doc, li, PawnTemplateXmlTags.StyleDef, thing.StyleDef, packageIds);
+
+            // The ID alone can collide across games, so the label is stored to confirm the match.
+            if (thing.StyleSourcePrecept != null)
+            {
+                AppendElement(doc, li, PawnTemplateXmlTags.StylePreceptId,
+                    thing.StyleSourcePrecept.Id.ToString());
+                if (!thing.StyleSourcePrecept.Label.NullOrEmpty())
+                    AppendElement(doc, li, PawnTemplateXmlTags.StylePreceptLabel,
+                        thing.StyleSourcePrecept.Label);
+            }
+
+            if (thing.TryGetComp<CompColorable>() is CompColorable colorable && colorable.Active)
+            {
+                UnityEngine.Color c = colorable.Color;
+                AppendElement(doc, li, PawnTemplateXmlTags.DrawColor, string.Format(
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    "RGBA({0:F3},{1:F3},{2:F3},{3:F3})", c.r, c.g, c.b, c.a));
+            }
         }
 
         private static void ExportAbilities(XmlDocument doc, XmlElement root, Pawn pawn,
