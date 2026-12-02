@@ -96,6 +96,7 @@ namespace MSSFP.PawnPortability.Import
                 OverlayHediffs(pawn, def, logging);
                 OverlayEquipment(pawn, def, logging);
                 OverlayApparel(pawn, def, logging);
+                OverlayInventory(pawn, def, logging);
                 OverlayAbilities(pawn, def, logging);
                 OverlayStyle(pawn, def, logging);
                 OverlayMemories(pawn, def, logging);
@@ -175,6 +176,7 @@ namespace MSSFP.PawnPortability.Import
                 OverlayHediffs(pawn, def, logging);
                 OverlayEquipment(pawn, def, logging);
                 OverlayApparel(pawn, def, logging);
+                OverlayInventory(pawn, def, logging);
                 OverlayAbilities(pawn, def, logging);
                 OverlayStyle(pawn, def, logging);
                 OverlayMemories(pawn, def, logging);
@@ -462,6 +464,23 @@ namespace MSSFP.PawnPortability.Import
                 Thing thing = CreateThing(entry, logging);
                 if (thing is Apparel apparelItem)
                     pawn.apparel.Wear(apparelItem, dropReplacedApparel: false);
+            }
+        }
+
+        // i2. Inventory — destroy all then set. Files without an inventory list leave it alone.
+        private static void OverlayInventory(Pawn pawn, PawnTemplateDef def, bool logging)
+        {
+            if (def.inventory == null || pawn.inventory == null) return;
+
+            pawn.inventory.innerContainer.ClearAndDestroyContents();
+            foreach (PawnItemEntry entry in def.inventory)
+            {
+                Thing thing = CreateThing(entry, logging);
+                if (thing != null && !pawn.inventory.innerContainer.TryAdd(thing))
+                {
+                    ModLog.Warn($"[PawnPortability] Could not add {thing.LabelShort} to {pawn.LabelShort}'s inventory");
+                    thing.Destroy();
+                }
             }
         }
 

@@ -267,6 +267,12 @@ namespace MSSFP.PawnPortability.Export
                     pawn.apparel?.WornApparel?.Cast<Thing>(),
                     collectedPackageIds);
 
+                // Inventory (Snapshot only: a template would hand its items to every spawn)
+                if (mode == PawnTemplateMode.Snapshot)
+                    ExportItems(doc, root, PawnTemplateXmlTags.Inventory,
+                        pawn.inventory?.innerContainer?.Where(IsPortableItem),
+                        collectedPackageIds);
+
                 // Abilities
                 ExportAbilities(doc, root, pawn, collectedPackageIds);
 
@@ -507,12 +513,23 @@ namespace MSSFP.PawnPortability.Export
                 AppendElement(doc, li, PawnTemplateXmlTags.HitPoints,
                     thing.HitPoints.ToString());
 
+                if (thing.stackCount > 1)
+                    AppendElement(doc, li, PawnTemplateXmlTags.StackCount,
+                        thing.stackCount.ToString());
+
                 ExportItemAppearance(doc, li, thing, packageIds);
 
                 listEl.AppendChild(li);
             }
             root.AppendChild(listEl);
         }
+
+        /// <summary>
+        /// Items rebuilt from a def alone. Packed buildings and corpses need their inner
+        /// thing, so they are left out.
+        /// </summary>
+        private static bool IsPortableItem(Thing thing) =>
+            !(thing is MinifiedThing) && !(thing is Corpse);
 
         /// <summary>
         /// Ideology style, its source precept and dye colour. Without these, styled gear
