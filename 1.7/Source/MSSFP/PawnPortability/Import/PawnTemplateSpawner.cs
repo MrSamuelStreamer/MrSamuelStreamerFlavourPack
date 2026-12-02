@@ -96,6 +96,7 @@ namespace MSSFP.PawnPortability.Import
                 OverlayHediffs(pawn, def, logging);
                 OverlayEquipment(pawn, def, logging);
                 OverlayApparel(pawn, def, logging);
+                OverlayInventory(pawn, def, logging);
                 OverlayAbilities(pawn, def, logging);
                 OverlayStyle(pawn, def, logging);
                 OverlayMemories(pawn, def, logging);
@@ -175,6 +176,7 @@ namespace MSSFP.PawnPortability.Import
                 OverlayHediffs(pawn, def, logging);
                 OverlayEquipment(pawn, def, logging);
                 OverlayApparel(pawn, def, logging);
+                OverlayInventory(pawn, def, logging);
                 OverlayAbilities(pawn, def, logging);
                 OverlayStyle(pawn, def, logging);
                 OverlayMemories(pawn, def, logging);
@@ -465,6 +467,23 @@ namespace MSSFP.PawnPortability.Import
             }
         }
 
+        // i2. Inventory — destroy all then set. Files without an inventory list leave it alone.
+        private static void OverlayInventory(Pawn pawn, PawnTemplateDef def, bool logging)
+        {
+            if (def.inventory == null || pawn.inventory == null) return;
+
+            pawn.inventory.innerContainer.ClearAndDestroyContents();
+            foreach (PawnItemEntry entry in def.inventory)
+            {
+                Thing thing = CreateThing(entry, logging);
+                if (thing != null && !pawn.inventory.innerContainer.TryAdd(thing))
+                {
+                    ModLog.Warn($"[PawnPortability] Could not add {thing.LabelShort} to {pawn.LabelShort}'s inventory");
+                    thing.Destroy();
+                }
+            }
+        }
+
         // j. Abilities — add on top (keep gene-sourced)
         private static void OverlayAbilities(Pawn pawn, PawnTemplateDef def, bool logging)
         {
@@ -598,6 +617,8 @@ namespace MSSFP.PawnPortability.Import
                 if (entry.stackCount > 1)
                     thing.stackCount = entry.stackCount;
 
+                ApplyAppearance(thing, entry);
+
                 if (logging)
                     ModLog.Log(
                         $"[PawnPortability] Created thing: {entry.def.defName}" +
@@ -611,6 +632,37 @@ namespace MSSFP.PawnPortability.Import
                 ModLog.Warn($"[PawnPortability] Failed to create thing {entry.def.defName}: {ex.Message}");
                 return null;
             }
+        }
+
+        /// <summary>
+        /// Restores the Ideology style and dye colour. Setting the precept can pick its own
+        /// style, so the stored style is set after it. Older files have none of these fields.
+        /// </summary>
+        private static void ApplyAppearance(Thing thing, PawnItemEntry entry)
+        {
+            if (thing.TryGetComp<CompStyleable>() != null)
+            {
+                Precept_ThingStyle precept = FindStylePrecept(entry.stylePreceptId, entry.stylePreceptLabel);
+                if (precept != null)
+                    thing.StyleSourcePrecept = precept;
+                if (entry.styleDef != null)
+                    thing.StyleDef = entry.styleDef;
+            }
+
+            if (entry.drawColor.HasValue && thing.TryGetComp<CompColorable>() != null)
+                thing.SetColor(entry.drawColor.Value);
+        }
+
+        /// <summary>Null when the precept is not in this game: the style alone still applies.</summary>
+        private static Precept_ThingStyle FindStylePrecept(int id, string label)
+        {
+            if (id < 0 || label.NullOrEmpty() || Find.IdeoManager == null) return null;
+
+            foreach (Ideo ideo in Find.IdeoManager.IdeosListForReading)
+            foreach (Precept precept in ideo.PreceptsListForReading)
+                if (precept.Id == id && precept is Precept_ThingStyle style && style.Label == label)
+                    return style;
+            return null;
         }
     }
 }
