@@ -9,9 +9,9 @@
     <graphicData>
       <texPath>Things/Building/Vendingmachine/Vendingmachine</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(3,4)</drawSize>
-      <drawOffsetNorth>(0,0,1.5)</drawOffsetNorth>
-      <drawOffsetSouth>(0,0,1.5)</drawOffsetSouth>
+      <drawSize>(3,3)</drawSize>
+      <drawOffsetNorth>(0,0,1.1)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,1.1)</drawOffsetSouth>
       <drawOffsetWest>(0,0,0.6)</drawOffsetWest>
       <drawOffsetEast>(0,0,0.6)</drawOffsetEast>
     </graphicData>
