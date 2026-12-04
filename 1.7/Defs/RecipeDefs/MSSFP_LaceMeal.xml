@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    Lace any meal with any drug. The product is a copy of the meal with the drug
+    recorded on MSSFP.Comps.CompLaced. The drug's full effects apply when it is eaten.
+  -->
+  <RecipeDef>
+    <defName>MSSFP_LaceMeal</defName>
+    <label>lace meal with drug</label>
+    <description>Mix a drug into a prepared meal. Whoever eats the meal also takes the drug, with all its effects, including addiction and overdose.\n\nA meal can be laced more than once. Use the ingredient filter to choose which drugs to use.</description>
+    <jobString>Lacing meal.</jobString>
+    <workAmount>300</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <workSkill>Cooking</workSkill>
+    <allowMixingIngredients>false</allowMixingIngredients>
+    <recipeUsers>
+      <li>ElectricStove</li>
+      <li>FueledStove</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>FoodMeals</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>Drugs</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>FoodMeals</li>
+        <li>Drugs</li>
+      </categories>
+    </fixedIngredientFilter>
+    <displayPriority>302</displayPriority>
+    <modExtensions>
+      <li Class="MSSFP.ModExtensions.LaceRecipeExtension" />
+    </modExtensions>
+  </RecipeDef>
+
+</Defs>
