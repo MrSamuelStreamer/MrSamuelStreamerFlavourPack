@@ -8,8 +8,8 @@
     <exclude>1.7\Source</exclude>
     <exclude>Common\Textures\Things\Building\Linked\MSS_CrackedWall\MSS_CrackedWall_Atlas_Broken.xcf</exclude>
     <exclude>Common\Textures\Things\Building\Linked\MSS_CrackedWall\MSS_CrackedWall_Atlas_Smooth_ps.psd</exclude>
-    <exclude>Common\Textures\Things\Building\MSS_SunTower.svg</exclude>
     <exclude>Common\Textures\Things\Building\MSS_SunTower_Unpowered.svg</exclude>
+    <exclude>Common\Textures\Things\Building\MSS_SunTower.svg</exclude>
     <exclude>Common\Textures\Things\Building\MSSFP_AI_Small_Sculpture.svg</exclude>
     <exclude>Common\Textures\Things\Building\Vendingmachine.svg</exclude>
     <exclude>Common\Textures\UI\Icons\AI\MSSFP_ChaffGDP.svg</exclude>
