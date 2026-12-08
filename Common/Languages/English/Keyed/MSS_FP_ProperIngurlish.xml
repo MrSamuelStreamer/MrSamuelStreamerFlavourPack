@@ -26,7 +26,6 @@
     <SelectAPaintedBuilding>Select a painted building.</SelectAPaintedBuilding>
     <SelectColoredFloor>Select coloured carpet.</SelectColoredFloor>
 
-    <Capture>Move {1_labelShort} to the Brig (Capture)</Capture>
     <CanRomance>Attempt relations with {0}</CanRomance>
 
     <Grab>Grab</Grab>
