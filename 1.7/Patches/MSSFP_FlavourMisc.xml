@@ -3,21 +3,45 @@
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[defName="Mech_WarUrchin"]/label</xpath>
         <value>
-            <label>war orchin</label>
+          <label>war orchin</label>
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/PawnKindDef[defName="Mech_WarUrchin"]/label</xpath>
         <value>
-            <label>war orchin</label>
+          <label>war orchin</label>
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/PawnKindDef[defName="Mech_WarUrchin"]/labelPlural</xpath>
         <value>
-            <labelPlural>war orchins</labelPlural>
+          <labelPlural>war orchins</labelPlural>
         </value>
     </Operation>
 
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/AbilityDef[defName="PreachHealth"]/label</xpath>
+        <value>
+          <label>lock in</label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/AbilityDef[defName="PreachHealth"]/description</xpath>
+        <value>
+          <description>Formally tell someone to lock the fuck in and stop fucking around.</description>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/HediffDef[defName="PreachHealth"]/label</xpath>
+        <value>
+          <label>lock in</label>
+        </value>
+    </Operation>
+    <Operation Class="PatchOperationReplace">
+        <xpath>Defs/HediffDef[defName="PreachHealth"]/description</xpath>
+        <value>
+          <description>This person was told very sternly by a big man (or woman) to lock in and stop fucking around, and will consequently be better at beating disease and infection.</description>
+        </value>
+    </Operation>
 
 </Patch>
