@@ -34,7 +34,7 @@
     <Operation Class="PatchOperationReplace">
         <xpath>Defs/HediffDef[defName="PreachHealth"]/label</xpath>
         <value>
-          <label>lock in</label>
+          <label>locked in</label>
         </value>
     </Operation>
     <Operation Class="PatchOperationReplace">
