@@ -45,6 +45,6 @@
                 <thickness>5</thickness>
             </li>
         </comps>
-        <researchPrerequisite>MSSFP_Minecarts</researchPrerequisite>
+        <researchPrerequisites><li>MSSFP_Minecarts</li></researchPrerequisites>
     </ThingDef>
 </Defs>

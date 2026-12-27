@@ -28,7 +28,7 @@
 			</bodyPartGroups>
 			<wornGraphicPath>Things/Pawn/Apparel/MSS_EyePatch/MSS_EyePatch</wornGraphicPath>
 			<layers>
-				<li>Utility</li>
+				<li>EyeCover</li>
 			</layers>
 			<tags>
 			    <li>Neolithic</li>
