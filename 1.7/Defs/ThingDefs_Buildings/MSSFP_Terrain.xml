@@ -28,7 +28,7 @@
 
   <TerrainDef ParentName="FloorBase">
     <defName>MSSFP_CleanConcrete</defName>
-    <label>sterile concrete</label>
+    <label>treated concrete</label>
     <description>Concrete mixed with some silver. It is easier to keep clean than regular concrete and is less ugly, but takes slightly longer to build.</description>
     <texturePath>Terrain/Surfaces/Concrete</texturePath>
     <color>(155,160,155)</color>
@@ -48,7 +48,7 @@
     <researchPrerequisites>
       <li>Stonecutting</li>
     </researchPrerequisites>
-    <uiOrder>2021</uiOrder>
+    <uiOrder>2020</uiOrder>
   </TerrainDef>
 
 </Defs>
