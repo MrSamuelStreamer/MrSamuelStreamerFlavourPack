@@ -43,7 +43,7 @@
     </statBases>
     <costList>
       <Steel>1</Steel>
-      <Silver>20</Silver>
+      <Silver>2</Silver>
     </costList>
     <researchPrerequisites>
       <li>Stonecutting</li>
