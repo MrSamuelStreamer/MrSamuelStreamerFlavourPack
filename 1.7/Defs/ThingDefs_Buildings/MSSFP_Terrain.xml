@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8" ?>
 <Defs>
+
   <TerrainDef ParentName="FloorBase" MayRequire="vanillaexpanded.vfearchitect">
     <defName>MSS_GreenScreenFloor</defName>
     <label>green screen</label>
@@ -12,7 +13,7 @@
       <li Class="VFEArchitect.BuildExtension_RequireGodMode" />
     </modExtensions>
   </TerrainDef>
-  <TerrainDef ParentName="FloorBase" MayRequire="vanillaexpanded.vfearchitect">
+    <TerrainDef ParentName="FloorBase" MayRequire="vanillaexpanded.vfearchitect">
     <defName>MSS_BlueScreenFloor</defName>
     <label>blue screen</label>
     <description>blue screen</description>
@@ -24,4 +25,29 @@
       <li Class="VFEArchitect.BuildExtension_RequireGodMode" />
     </modExtensions>
   </TerrainDef>
+
+  <TerrainDef ParentName="FloorBase">
+    <defName>MSSFP_CleanConcrete</defName>
+    <label>sterile concrete</label>
+    <description>Concrete mixed with some silver. It is easier to keep clean than regular concrete and is less ugly, but takes slightly longer to build.</description>
+    <texturePath>Terrain/Surfaces/Concrete</texturePath>
+    <color>(155,160,155)</color>
+    <edgeType>Hard</edgeType>
+    <renderPrecedence>70</renderPrecedence>
+    <isPaintable>true</isPaintable>
+    <statBases>
+      <Beauty>0</Beauty>
+      <WorkToBuild>150</WorkToBuild>
+      <CleaningTimeFactor>0.7</CleaningTimeFactor>
+    </statBases>
+    <costList>
+      <Steel>1</Steel>
+      <Silver>20</Silver>
+    </costList>
+    <researchPrerequisites>
+      <li>Stonecutting</li>
+    </researchPrerequisites>
+    <uiOrder>2021</uiOrder>
+  </TerrainDef>
+
 </Defs>
