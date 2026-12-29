@@ -38,6 +38,7 @@
     <statBases>
       <Beauty>0</Beauty>
       <WorkToBuild>150</WorkToBuild>
+      <Cleanliness>0.1</Cleanliness>
       <CleaningTimeFactor>0.7</CleaningTimeFactor>
     </statBases>
     <costList>
